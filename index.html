@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parjuan's Pancit Malabon House | Authentic Filipino Noodles</title>
+  <meta name="description" content="Authentic Pancit Malabon for Every Celebration. Affordable Bilao Packages for Pick-Up & Delivery. Serving Marikina City and San Mateo." />
+  <meta name="keywords" content="Pancit Malabon, Marikina, bilao, delivery, Filipino food, Parjuan's" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============================
+     NAVBAR
+     ============================ -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <div class="nav-logo" onclick="showPage('home')">
+      <img src="images/logo.png" alt="Parjuan's Logo" />
+      <div>
+        <div class="logo-text">Parjuan's</div>
+        <div class="logo-sub">Pancit Malabon House</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><button onclick="showPage('home')">Home</button></li>
+      <li><button onclick="showPage('menu')">Menu</button></li>
+      <li><button onclick="showPage('gallery')">Gallery</button></li>
+      <li><button onclick="showPage('about')">About</button></li>
+      <li><button onclick="showPage('branches')">Branches</button></li>
+      <li><a href="https://m.me/ParjuansPancitMalabon" target="_blank" class="nav-cta">🛵 Order Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button onclick="showPage('home'); closeMobile()">🏠 Home</button>
+  <button onclick="showPage('menu'); closeMobile()">🍜 Menu</button>
+  <button onclick="showPage('gallery'); closeMobile()">📸 Gallery</button>
+  <button onclick="showPage('about'); closeMobile()">ℹ️ About</button>
+  <button onclick="showPage('branches'); closeMobile()">📍 Branches</button>
+  <a href="https://m.me/ParjuansPancitMalabon" target="_blank">🛵 Order Now</a>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <div class="lightbox-content">
+    <img id="lightboxImg" src="" alt="" class="lightbox-img" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<!-- ============================
+     HOME PAGE
+     ============================ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-img"></div>
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-floats">
+      <div class="float-item">🦐</div>
+      <div class="float-item">🍜</div>
+      <div class="float-item">🥚</div>
+      <div class="float-item">🎉</div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          Now Serving Marikina &amp; San Mateo
+        </div>
+        <h1>Authentic <span>Pancit Malabon</span> for Every Celebration!</h1>
+        <p class="hero-sub">Handcrafted bilao noodles with fresh seafood toppings — the taste of home, served with love. Order now for pickup or delivery!</p>
+        <div class="hero-ctas">
+          <button class="btn btn-white" onclick="showPage('menu')">🍜 See Our Menu</button>
+          <a href="https://m.me/ParjuansPancitMalabon" target="_blank" class="btn btn-outline-white">🛵 Order Now</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num">4+</div>
+            <div class="hero-stat-label">Branches</div>
+          </div>
+          <div class="hero-divider"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">10</div>
+            <div class="hero-stat-label">Bilao Sizes</div>
+          </div>
+          <div class="hero-divider"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">₱200</div>
+            <div class="hero-stat-label">Starts At</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-plate">
+          <img src="images/food.png" alt="Parjuan's Pancit Malabon" />
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+      Scroll
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-inner" id="marqueeInner"></div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="container">
+      <div class="features-grid">
+        <div class="reveal">
+          <div class="feature-icon">🦐</div>
+          <h3 class="feature-title">Fresh Seafood</h3>
+          <p class="feature-desc">Premium shrimp &amp; toppings sourced fresh daily</p>
+        </div>
+        <div class="reveal" style="transition-delay:0.1s">
+          <div class="feature-icon">🍜</div>
+          <h3 class="feature-title">Authentic Recipe</h3>
+          <p class="feature-desc">Traditional Malabon sauce passed down with love</p>
+        </div>
+        <div class="reveal" style="transition-delay:0.2s">
+          <div class="feature-icon">🎉</div>
+          <h3 class="feature-title">Party Ready</h3>
+          <p class="feature-desc">Perfect bilao sizes for 2 up to 30 guests</p>
+        </div>
+        <div class="reveal" style="transition-delay:0.3s">
+          <div class="feature-icon">🛵</div>
+          <h3 class="feature-title">Pickup &amp; Delivery</h3>
+          <p class="feature-desc">Convenient ordering via Messenger</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="why-section">
+    <div class="container">
+      <div class="why-grid">
+        <div class="reveal">
+          <div class="section-label">Why Choose Us</div>
+          <h2 class="section-title">The <span>Bilao</span> Experience You'll Remember</h2>
+          <p style="color: var(--text-mid); line-height: 1.8; margin-bottom: 24px;">Every bilao is handcrafted with the richest orange sauce, loaded with plump shrimp, halved eggs, and crispy chicharon. We believe great food brings people together — and every gathering deserves the best.</p>
+          <div class="why-checklist">
+            <div class="why-check"><span class="why-check-icon">✓</span><span style="font-weight:600;">Made fresh every order — no reheated batches</span></div>
+            <div class="why-check"><span class="why-check-icon">✓</span><span style="font-weight:600;">Generous toppings on every size</span></div>
+            <div class="why-check"><span class="why-check-icon">✓</span><span style="font-weight:600;">4 branches — always close to you</span></div>
+          </div>
+          <button class="btn btn-primary" onclick="showPage('menu')">🍜 View Our Menu</button>
+        </div>
+        <div class="why-img reveal" onclick="openLightbox('images/food.png','Classic Pancit Malabon — Rich orange sauce goodness')">
+          <img src="images/food.png" alt="Parjuan's Pancit Malabon" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="testimonials-header reveal">
+        <div class="section-label" style="background: rgba(255,255,255,0.2); color: white;">Happy Customers</div>
+        <h2 class="section-title">What Our Customers Say</h2>
+      </div>
+      <div class="testimonials-slider">
+        <div class="testimonials-track" id="homeTestimonialsTrack"></div>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn" id="homeSliderPrev">&#8592;</button>
+        <div class="slider-dots" id="homeSliderDots"></div>
+        <button class="slider-btn" id="homeSliderNext">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <div class="cta-logo">
+          <img src="images/logo.png" alt="Parjuan's" />
+        </div>
+        <h2 class="section-title">Ready to Order Your <span>Bilao?</span></h2>
+        <p class="cta-desc">Starting at just ₱200! Perfect for birthdays, reunions, and everyday cravings. Message us on Facebook to place your order.</p>
+        <a href="https://m.me/ParjuansPancitMalabon" target="_blank" class="btn btn-primary" style="font-size:1.1rem; padding:16px 36px;">
+          💬 Order on Messenger
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end #page-home -->
+
+<!-- ============================
+     MENU PAGE
+     ============================ -->
+<div class="page" id="page-menu">
+  <div style="padding-top:100px;"></div>
+  <section class="menu-section" style="padding-top:40px;">
+    <div class="container">
+      <div class="menu-header reveal">
+        <div class="section-label">Our Menu</div>
+        <h2 class="section-title">Choose Your <span>Perfect Bilao</span></h2>
+        <p style="color:var(--text-mid); max-width:560px; margin:0 auto;">All bilao orders come with our signature rich orange sauce, fresh shrimp, halved eggs, tinapa flakes &amp; chicharon.</p>
+      </div>
+
+      <!-- TABS -->
+      <div class="menu-tabs">
+        <button class="menu-tab-btn active" onclick="switchTab('bilao', this)">🍜 Bilao Packages</button>
+        <button class="menu-tab-btn" onclick="switchTab('toppings', this)">🦐 What's on Top</button>
+        <button class="menu-tab-btn" onclick="switchTab('order', this)">📦 How to Order</button>
+      </div>
+
+      <!-- TAB: BILAO PACKAGES -->
+      <div class="menu-tab-panel active" id="tab-bilao">
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+
+      <!-- TAB: TOPPINGS -->
+      <div class="menu-tab-panel" id="tab-toppings">
+        <div class="toppings-grid" id="toppingsGrid"></div>
+        <div class="toppings-photo">
+          <img src="images/food.png" alt="Pancit Malabon Full Bilao" />
+        </div>
+      </div>
+
+      <!-- TAB: HOW TO ORDER -->
+      <div class="menu-tab-panel" id="tab-order">
+        <div class="order-steps">
+          <div class="order-step">
+            <div class="step-num">1</div>
+            <div>
+              <h3 class="step-title">Choose Your Bilao Size</h3>
+              <p class="step-desc">Pick from our 8" to 18" bilao sizes depending on how many guests you're feeding — starting at just ₱200!</p>
+            </div>
+          </div>
+          <div class="order-step">
+            <div class="step-num">2</div>
+            <div>
+              <h3 class="step-title">Message Us on Facebook</h3>
+              <p class="step-desc">Send us a message on our Facebook page <strong>Parjuan's Pancit Malabon House</strong> or via Messenger to place your order.</p>
+            </div>
+          </div>
+          <div class="order-step">
+            <div class="step-num">3</div>
+            <div>
+              <h3 class="step-title">Confirm Your Pickup / Delivery</h3>
+              <p class="step-desc">Let us know your preferred pickup branch or delivery address. We'll confirm your order and prep time!</p>
+            </div>
+          </div>
+          <div class="order-step">
+            <div class="step-num green">🎉</div>
+            <div>
+              <h3 class="step-title">Enjoy Your Bilao!</h3>
+              <p class="step-desc">Your freshly-made Pancit Malabon bilao is ready! Enjoy with family and friends. Kainan na!</p>
+            </div>
+          </div>
+        </div>
+        <div class="order-cta">
+          <a href="https://m.me/ParjuansPancitMalabon" target="_blank" class="btn btn-primary" style="font-size:1.1rem; padding:16px 36px;">
+            💬 Order on Messenger
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div><!-- end #page-menu -->
+
+<!-- ============================
+     GALLERY PAGE
+     ============================ -->
+<div class="page" id="page-gallery">
+  <div style="padding-top:100px;"></div>
+  <section class="gallery-section" style="padding-top:60px;">
+    <div class="container">
+      <div class="gallery-header reveal">
+        <div class="section-label">Food Gallery</div>
+        <h2 class="section-title">Feast Your <span>Eyes</span></h2>
+        <p style="color:var(--text-mid); max-width:500px; margin:0 auto;">Every bilao is a work of art. Here's a taste of what we serve!</p>
+      </div>
+      <div class="pin-board" id="galleryGrid"></div>
+    </div>
+  </section>
+</div><!-- end #page-gallery -->
+
+<!-- ============================
+     ABOUT PAGE
+     ============================ -->
+<div class="page" id="page-about">
+  <div style="padding-top:100px;"></div>
+  <section class="about-section" style="padding-top:60px;">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-img-main">
+            <img src="images/img2247.png" alt="Parjuan's Pancit Malabon" />
+          </div>
+          <div class="about-img-float">
+            <div class="about-float-num">10+</div>
+            <div class="about-float-label">Years of<br>Flavor</div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="section-label">Our Story</div>
+          <h2 class="section-title">Passion for <span>Pancit</span></h2>
+          <p style="color:var(--text-mid); line-height:1.8; margin-bottom:16px;">Parjuan's Pancit Malabon House was born from a love of authentic Filipino flavors and the desire to share that love with every family in Marikina and beyond.</p>
+          <p style="color:var(--text-mid); line-height:1.8; margin-bottom:32px;">What started as a humble home-based business grew into a beloved local institution with 4 branches serving thousands of happy customers. Our recipe stays true to tradition — rich orange annatto sauce, generous seafood toppings, and noodles cooked to perfection.</p>
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon">🦐</div>
+              <div>
+                <div class="about-feature-title">Fresh Daily</div>
+                <div class="about-feature-desc">Ingredients sourced fresh every morning</div>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">❤️</div>
+              <div>
+                <div class="about-feature-title">Made with Love</div>
+                <div class="about-feature-desc">Every bilao is crafted with care</div>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">📍</div>
+              <div>
+                <div class="about-feature-title">4 Branches</div>
+                <div class="about-feature-desc">Marikina City &amp; San Mateo</div>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">💰</div>
+              <div>
+                <div class="about-feature-title">Affordable</div>
+                <div class="about-feature-desc">Quality food at honest prices</div>
+              </div>
+            </div>
+          </div>
+          <a href="https://m.me/ParjuansPancitMalabon" target="_blank" class="btn btn-primary">💬 Connect with Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE PHOTOS -->
+  <section class="about-showcase">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:48px;" class="reveal">
+        <div class="section-label">Our Signature</div>
+        <h2 class="section-title">The <span>Bilao</span> That Started It All</h2>
+      </div>
+      <div class="about-showcase-grid reveal">
+        <div class="showcase-img" onclick="openLightbox('images/img2247.png', 'Authentic Parjuan\'s Pancit Malabon')">
+          <img src="images/img2247.png" alt="Parjuan's Bilao" />
+        </div>
+        <div class="showcase-img" onclick="openLightbox('images/img2248.png', 'Ready to serve — a full bilao for your celebration!')">
+          <img src="images/img2248.png" alt="Parjuan's Bilao Ready to Serve" />
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end #page-about -->
+
+<!-- ============================
+     BRANCHES PAGE
+     ============================ -->
+<div class="page" id="page-branches">
+  <div style="padding-top:100px;"></div>
+  <section class="branches-section" style="padding-top:60px;">
+    <div class="container">
+      <div class="branches-header reveal">
+        <div class="section-label">Find Us</div>
+        <h2 class="section-title">Our <span>Branches</span></h2>
+        <p style="color:var(--text-mid); max-width:500px; margin:0 auto;">Visit us at any of our four locations across Marikina City and San Mateo, Rizal.</p>
+      </div>
+      <div class="branches-grid" id="branchesGrid"></div>
+    </div>
+  </section>
+</div><!-- end #page-branches -->
+
+<!-- ============================
+     FOOTER (all pages)
+     ============================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Parjuan's Logo" />
+          <div>
+            <div class="footer-logo-text">Parjuan's</div>
+            <div class="footer-logo-sub">Pancit Malabon House</div>
+          </div>
+        </div>
+        <p class="footer-desc">Authentic Pancit Malabon for every celebration. Serving Marikina City and San Mateo with love since day one.</p>
+        <div class="footer-social">
+          <a href="https://facebook.com/ParjuansPancitMalabon" target="_blank" title="Facebook">📘</a>
+          <a href="https://m.me/ParjuansPancitMalabon" target="_blank" title="Messenger">💬</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><button onclick="showPage('home')">Home</button></li>
+          <li><button onclick="showPage('menu')">Menu</button></li>
+          <li><button onclick="showPage('gallery')">Gallery</button></li>
+          <li><button onclick="showPage('about')">About</button></li>
+          <li><button onclick="showPage('branches')">Branches</button></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:09694941518">📞 0969-4941-518</a></li>
+          <li><a href="tel:09278572528">📞 0927-857-2528</a></li>
+          <li><a href="https://m.me/ParjuansPancitMalabon" target="_blank">💬 Messenger</a></li>
+          <li><span style="opacity:0.6; font-size:0.85rem;">📍 Marikina City &amp; San Mateo</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Parjuan's Pancit Malabon House. All rights reserved.</p>
+      <p class="footer-made">🍜 Made with love in Marikina</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
